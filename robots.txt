@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /photos/
+Disallow: /photos.html
 
 Sitemap: https://sreerajmack.in/sitemap.xml
