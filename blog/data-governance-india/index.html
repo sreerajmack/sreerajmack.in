@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indian data is still sitting in Virginia - sreerajmack</title>
+  <meta name="description" content="A lot of Indian companies run on AWS and still keep production data in the United States. Mumbai and Hyderabad already exist. What is missing is an account that cannot leave India, and someone who can say who may read the data.">
+  <link rel="canonical" href="https://sreerajmack.in/blog/data-governance-india/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sreerajmack.in/blog/data-governance-india/">
+  <meta property="og:title" content="Indian data is still sitting in Virginia">
+  <meta property="og:description" content="A lot of Indian companies run on AWS and still keep production data in the United States. The regions are here. The defaults, the backups, and the keys often are not.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Indian data is still sitting in Virginia">
+  <meta name="twitter:description" content="A lot of Indian companies run on AWS and still keep production data in the United States. The regions are here. The defaults, the backups, and the keys often are not.">
+  <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/favicon/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'JetBrains Mono', monospace; min-height: 100vh; display: flex; flex-direction: column; background: #fafafa; color: #1a1a1a; }
+    header { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 2rem 3rem; border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
+    .logo { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.75rem; font-weight: 600; letter-spacing: 0.12em; color: inherit; text-decoration: none; text-transform: uppercase; }
+    nav { display: flex; gap: 2.5rem; }
+    nav a { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.15em; color: #64748b; text-decoration: none; text-transform: uppercase; transition: color 0.25s ease; }
+    nav a:hover, nav a.active { color: #1a1a1a; }
+    main { flex: 1; width: 100%; padding: 3rem 1.5rem 4rem; }
+    article { width: min(40rem, 100%); margin: 0 auto; }
+    .meta { font-size: 0.75rem; letter-spacing: 0.04em; color: #64748b; margin-bottom: 1.25rem; }
+    h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.6rem; font-weight: 500; line-height: 1.15; letter-spacing: 0.01em; margin-bottom: 1.75rem; }
+    article p { font-family: Georgia, 'Times New Roman', serif; font-size: 1.125rem; line-height: 1.7; margin-bottom: 1.25rem; }
+    article a { color: #1a1a1a; }
+    footer { display: flex; gap: 1.5rem; padding: 2rem; }
+    footer a { color: #64748b; transition: color 0.2s; display: flex; align-items: center; justify-content: center; }
+    footer a:hover { color: #059669; }
+    footer svg { width: 24px; height: 24px; }
+    @media (max-width: 720px) {
+      header { flex-wrap: wrap; gap: 0.85rem 1.5rem; padding: 1.25rem; }
+      nav { flex-wrap: wrap; gap: 0.85rem 1.25rem; }
+      main { padding: 2rem 1.25rem 3rem; }
+      h1 { font-size: 2.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">sreerajmack</a>
+    <nav>
+      <a href="/">home</a>
+      <a href="/blog/" class="active">blog</a>
+      <a href="/project/">project</a>
+      <a href="/photos/">photos</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <p class="meta">18 December 2026</p>
+      <h1>Indian data is still sitting in Virginia</h1>
+
+      <p>A lot of Indian companies will tell you their cloud is AWS. Ask which region and the room gets quieter. The application servers may be in Mumbai. The database, the backups, the logs, and the bucket someone created on a Friday often are not. They are in N. Virginia, or Ohio, or Oregon, because that is where the console opened and where the example in the documentation created its resources.</p>
+
+      <p>This is not a small habit. Personal data of Indian customers, payment records, employee files, and security logs sit on disks in the United States, under a contract with a US company. Moving the workload is a technical job. Deciding that it has to live in India, and that only certain people may touch it, is the governance job. Most teams do the first only after an auditor asks. Almost nobody does the second until something goes wrong.</p>
+
+      <p>AWS is not missing from India. The Mumbai region, ap-south-1, has been open since 2016. Hyderabad, ap-south-2, opened in 2022. If a production database is in us-east-1, it is not because Amazon never built a data centre here. It is because nothing in the account stopped a developer from taking the default.</p>
+
+      <p>The default is stubborn. For years the easy home for a new trail, a new key, and a new bucket was Virginia. Terraform modules pin us-east-1. Blog posts from 2017 still rank on the first page of a search. A new hire follows the post, the apply succeeds, and the bucket policy is the least interesting thing about what just happened. The interesting thing is the region line nobody read.</p>
+
+      <p>There is a legal version of the same mistake. The Digital Personal Data Protection Act, 2023 does not ban storage in the United States. It lets the Central Government restrict transfers to countries it notifies. Until a country is named, a transfer can be lawful. That sentence gets used as permission to leave everything in Virginia. It is a weak reading. The Act still wants a purpose, a lawful ground, and deletion when the purpose is over. A company classed as a Significant Data Fiduciary has to keep records, name a Data Protection Officer, and submit to an audit. None of that is satisfied by a region dropdown.</p>
+
+      <p>Sector rules are plainer, and older. Since 2018 the Reserve Bank has required payment system data to be stored only in India. If a payment file is processed abroad, it has to come back, and the foreign copy has to go, within one business day. CERT-In's direction of April 2022 tells companies to keep logs of their ICT systems inside India for 180 days, and to report certain incidents within six hours. A payments company whose settlement files sit in Ohio is not waiting on a clarification. The rule has been in force for years.</p>
+
+      <p>Putting the account in Mumbai does not end the argument, and it is worth saying so before someone sells the migration as sovereignty. AWS is a US company. The CLOUD Act, passed in 2018, lets American authorities compel a US provider to produce data in its possession, custody, or control, whether the disks are in Virginia or Hyderabad. An Indian region cuts latency for users here. It is what the RBI rule and the CERT-In direction are talking about when they say "in India". It does not turn AWS into an Indian company. A Mumbai region sold as full legal independence is a slogan. Staying in Virginia because of that fact is using a hard problem to dodge an easy one.</p>
+
+      <p>What an Indian AWS setup looks like, once someone has actually built it, is dull. That is the point.</p>
+
+      <p>The organisation has a service control policy that denies every region except ap-south-1 and ap-south-2. Not a page in the wiki. A policy on the root, so a new account inherits the refusal before the first user signs in. us-east-1 is denied even for the calls people insist are global. When a service truly cannot run in India, the exception is one account, a named set of actions, and a date on which someone will look at it again. An exception with no date is how Virginia comes back.</p>
+
+      <p>Keys are created in Mumbai or Hyderabad. A KMS key in Virginia will not encrypt a volume in Mumbai, and teams discover this in the middle of a move, which is the expensive way to learn it. Backups go to the other Indian region. They do not go to Oregon because a slide somewhere called cross-region replication a best practice. A practice written for a company in Dallas is not a reason to export an Indian customer table.</p>
+
+      <p>CloudTrail for the organisation writes to a bucket in India, with object lock, so an administrator on the way out cannot wipe the record of what they did. The log archive account has no day-to-day users. The break-glass role pages a second person. Identity Center uses an Indian home region. Developers do not hold long-lived access keys. The people who can read production data are a short list, and the review is a pull request twice a year, not a meeting nobody writes down.</p>
+
+      <p>That is the infrastructure. Governance is the set of decisions the infrastructure cannot make.</p>
+
+      <p>Someone has to be the Data Fiduciary in practice, not only on a privacy policy written by a lawyer who has never opened the Terraform. That person, or the Data Protection Officer where the Act requires one, should be able to answer four questions without calling the on-call engineer. What personal data do we hold. Why was it collected. Who inside the company can read it. And how does a deletion request reach the database, the bucket, the search index, and the snapshot that will otherwise restore the row next Tuesday. If the honest answer to the last one is that you would have to ask whoever built it, the region is the smaller problem.</p>
+
+      <p>Retention is where this usually dies. Application logs left at the console default. RDS snapshots kept because nobody wanted to be the person who deleted them. A copy in the analytics account that was a one-week experiment in 2024 and is now a second customer table, with a different owner, in a different account. The right to erasure is not a button in the console. It is a map of every copy. Draw the map before the website promises the right.</p>
+
+      <p>None of this requires a new cloud. It requires an AWS organisation that is Indian by constraint, and a company that can say, on paper, who may see the data and when it is destroyed. The regions are already in Mumbai and Hyderabad. The missing pieces are the policy that refuses Virginia, and a named person who is answerable once the data is home.</p>
+    </article>
+  </main>
+  <footer>
+    <a href="https://linkedin.com/in/sreerajac" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+    <a href="https://github.com/sreerajmack" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+  </footer>
+</body>
+</html>

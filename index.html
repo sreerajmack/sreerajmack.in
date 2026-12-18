@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
   <link rel="manifest" href="favicon/site.webmanifest">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"sreerajmack","url":"https://sreerajmack.in","sameAs":["https://github.com/sreerajmack","https://linkedin.com/in/sreerajmack"]}
+  {"@context":"https://schema.org","@type":"Person","name":"sreerajmack","url":"https://sreerajmack.in","sameAs":["https://github.com/sreerajmack","https://linkedin.com/in/sreerajac"]}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,21 +91,40 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
+      width: 100%;
+      padding: 2rem 1.5rem;
     }
 
-    .dev-badge {
-      padding: 1rem 1.5rem;
-      background: #f0f4f8;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      color: #334155;
+    .intro {
+      width: min(36rem, 100%);
     }
 
-    .dev-badge .kw { color: #059669; }
-    .dev-badge .str { color: #2563eb; }
-    .dev-badge .cm { color: #64748b; font-style: italic; }
+    .intro p {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.15rem;
+      line-height: 1.65;
+    }
+
+    .intro p + p {
+      margin-top: 1.25rem;
+    }
+
+    .intro a {
+      color: inherit;
+    }
+
+    @media (max-width: 720px) {
+      header {
+        flex-wrap: wrap;
+        gap: 0.85rem 1.5rem;
+        padding: 1.25rem;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        gap: 0.85rem 1.25rem;
+      }
+    }
 
     footer {
       display: flex;
@@ -143,12 +162,15 @@
   </header>
 
   <main>
-    <pre class="dev-badge"><span class="cm">// dev geek</span>
-<span class="kw">const</span> developer = <span class="str">'sreerajmack'</span>;</pre>
+    <div class="intro">
+      <p>I work where technology and the business meet. I studied computer science, and my work has been in software engineering, research and development, technical operations, and project management.</p>
+      <p>The useful part of the job is turning a messy requirement into a plan people can carry out. That means planning, the awkward problems, and keeping engineering, operations, and the people who depend on the result in the same conversation. I use technology, including AI, when it makes the operation run better.</p>
+      <p>I want to be closer to the decisions: how an organisation grows, and which work is worth doing. What I bring is the technical detail, a clear read of the problem, and the practice of leading the people who have to build the answer.</p>
+    </div>
   </main>
 
   <footer>
-    <a href="https://linkedin.com/in/sreerajmack" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+    <a href="https://linkedin.com/in/sreerajac" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
         <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
       </svg>
